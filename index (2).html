@@ -1,123 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Valentine 🧸💖</title>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
 
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: #fff5f7;
-      font-family: 'Comic Sans MS', cursive, sans-serif;
-      text-align: center;
-      color: #444;
-    }
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff5f7;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  overflow: hidden;
+}
 
-    .container {
-      padding: 40px 20px;
-      max-width: 800px;
-      margin: auto;
-    }
+.container {
+  padding: 40px 20px;
+}
 
-    h1 {
-      color: #ff6f91;
-      font-size: 2.5em;
-    }
+h1 {
+  color: #ff4f7a;
+}
 
-    p {
-      font-size: 1.2em;
-      line-height: 1.7;
-    }
+button {
+  padding: 15px 25px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1em;
+  cursor: pointer;
+  margin: 10px;
+}
 
-    .teddy {
-      width: 260px;
-      margin: 30px auto;
-    }
+#yesBtn {
+  background: #ff4f7a;
+  color: white;
+}
 
-    .heart {
-      font-size: 2em;
-      animation: float 2s infinite ease-in-out;
-    }
+#noBtn {
+  background: #ffd1dc;
+}
 
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0); }
-    }
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 26px;
+  animation: fall linear infinite;
+}
 
-    button {
-      background: #ff6f91;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 30px;
-      color: white;
-      font-size: 1em;
-      cursor: pointer;
-      margin-top: 30px;
-    }
-
-    button:hover {
-      background: #ff4f7a;
-    }
-
-    #surprise {
-      display: none;
-      margin-top: 30px;
-      font-size: 1.3em;
-      color: #ff6f91;
-    }
-  </style>
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <h1>Hi my love 🧸💖</h1>
+<div class="container">
+  <h1>Will you be my forever? 🥺💍</h1>
+  <p style="font-size:2.5rem;">👩🏻‍❤️‍👨🏻</p>
 
-    <img class="teddy" src="teddy.png" alt="Teddy Couple">
-
-    <p>
-      This little corner of the internet exists only for you 🤍  
-      I wanted to give you something different —  
-      something soft, cute, and full of love… just like us.
-    </p>
-
-    <p class="heart">💗 💕 💗</p>
-
-    <h2 style="margin-top:40px;">Will you be my forever? 🥺💍</h2>
-
-<div style="margin-top:20px; position: relative; height: 150px;">
   <button id="yesBtn" onclick="yesAnswer()">YES 💖</button>
   <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
 </div>
 
-<div id="surprise">
-  Yayyy!!! 😭💖  
-  I knew it!!!  
-  You’re stuck with me forever 🧸💕
-</div>
+<script>
+let yesSize = 1;
 
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 250 + "px";
+  noBtn.style.top = Math.random() * 150 + "px";
 
-  <script>
-  let yesSize = 1;
+  yesSize += 0.2;
+  document.getElementById("yesBtn").style.transform =
+    `scale(${yesSize})`;
+}
 
-  function moveNo() {
-    const noBtn = document.getElementById("noBtn");
-    const x = Math.random() * 200;
-    const y = Math.random() * 80;
+function yesAnswer() {
+  startHearts();
 
-    noBtn.style.position = "absolute";
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+  setTimeout(() => {
+    window.location.href = "forever.html";
+  }, 1800);
+}
 
-    yesSize += 0.2;
-    document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
-  }
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
 
-  function yesAnswer() {
-    document.getElementById("surprise").style.display = "block";
-  }
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 180);
+}
 </script>
 
 </body>

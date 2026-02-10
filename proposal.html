@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Forever 💍</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(#fff0f5, #ffe6eb);
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 80px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.8em;
+  color: #ff4f7a;
+}
+
+p {
+  font-size: 1.4em;
+  color: #444;
+  margin: 20px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 18px 30px;
+  font-size: 1.3em;
+  border-radius: 40px;
+  border: none;
+  background: #ff4f7a;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff2f68;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 28px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>From us… to forever 💖</h1>
+
+  <p>
+    We’ve had moments, memories, fights, laughter, tears…  
+    but through everything, I still choose you.  
+    Every single day. 🥺🧸
+  </p>
+
+  <p>
+    So here’s my heart, my promise, my forever…
+  </p>
+
+  <h1>Will you marry me? 💍❤️</h1>
+
+  <button onclick="startProposal()">YES, ALWAYS 💖</button>
+</div>
+
+<script>
+function startProposal() {
+  startHearts();
+  setTimeout(() => {
+    alert("I LOVE YOU FOREVER 💍❤️");
+  }, 1200);
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
